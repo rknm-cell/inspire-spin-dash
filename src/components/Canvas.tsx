@@ -2,10 +2,9 @@ import { useRef, useState, useCallback, useEffect } from 'react';
 import { useMoodboard } from '@/context/MoodboardContext';
 import CanvasCardComponent from './CanvasCard';
 import StringConnections from './StringConnections';
-import { useMoodboard as useMb } from '@/context/MoodboardContext';
 
 export default function Canvas() {
-  const { activeBoard, viewport, setViewport, selectCard, cancelConnecting, connectingFromId } = useMoodboard();
+  const { activeBoard, viewport, setViewport, selectCard, cancelConnecting, connectingFromId, selectedCardId } = useMoodboard();
   const containerRef = useRef<HTMLDivElement>(null);
   const [panning, setPanning] = useState(false);
   const [spaceHeld, setSpaceHeld] = useState(false);
