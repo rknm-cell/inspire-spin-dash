@@ -97,7 +97,7 @@ export default function Canvas() {
           <CanvasCardComponent
             key={card.id}
             card={card}
-            isSelected={card.id === (undefined as any)}
+            isSelected={false}
           />
         ))}
       </div>
