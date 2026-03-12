@@ -1,4 +1,4 @@
-import { MoodboardProvider, useMoodboard } from '@/context/MoodboardContext';
+import { MoodboardProvider } from '@/context/MoodboardContext';
 import TopBar from '@/components/TopBar';
 import SearchTray from '@/components/SearchTray';
 import CanvasArea from '@/components/Canvas';
