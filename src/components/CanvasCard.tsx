@@ -15,9 +15,10 @@ const POSTIT_COLORS: Record<PostitColor, string> = {
 interface Props {
   card: CanvasCardType;
   isSelected: boolean;
+  zoom: number;
 }
 
-export default function CanvasCardComponent({ card, isSelected }: Props) {
+export default function CanvasCardComponent({ card, isSelected, zoom }: Props) {
   const {
     activeBoardId, updateCard, deleteCard, duplicateCard, bringToFront,
     selectCard, startConnecting, completeConnecting, connectingFromId,
