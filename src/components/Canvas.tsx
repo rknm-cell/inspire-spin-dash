@@ -16,6 +16,10 @@ export default function Canvas() {
         e.preventDefault();
         setSpaceHeld(true);
       }
+      if (e.code === 'Escape') {
+        cancelConnecting();
+        selectCard(null);
+      }
     };
     const up = (e: KeyboardEvent) => {
       if (e.code === 'Space') setSpaceHeld(false);
@@ -23,7 +27,7 @@ export default function Canvas() {
     window.addEventListener('keydown', down);
     window.addEventListener('keyup', up);
     return () => { window.removeEventListener('keydown', down); window.removeEventListener('keyup', up); };
-  }, []);
+  }, [cancelConnecting, selectCard]);
 
   const handleWheel = useCallback((e: React.WheelEvent) => {
     if (e.ctrlKey || e.metaKey) {
