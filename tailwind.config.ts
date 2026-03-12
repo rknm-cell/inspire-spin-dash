@@ -13,6 +13,11 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        display: ["Syne", "sans-serif"],
+        handwriting: ["Caveat", "cursive"],
+        mono: ["Space Mono", "monospace"],
+      },
       colors: {
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
@@ -57,6 +62,15 @@ export default {
           border: "hsl(var(--sidebar-border))",
           ring: "hsl(var(--sidebar-ring))",
         },
+        postit: {
+          yellow: "hsl(var(--postit-yellow))",
+          pink: "hsl(var(--postit-pink))",
+          mint: "hsl(var(--postit-mint))",
+          lavender: "hsl(var(--postit-lavender))",
+          peach: "hsl(var(--postit-peach))",
+          white: "hsl(var(--postit-white))",
+        },
+        string: "hsl(var(--string-color))",
       },
       borderRadius: {
         lg: "var(--radius)",
@@ -65,25 +79,38 @@ export default {
       },
       keyframes: {
         "accordion-down": {
-          from: {
-            height: "0",
-          },
-          to: {
-            height: "var(--radix-accordion-content-height)",
-          },
+          from: { height: "0" },
+          to: { height: "var(--radix-accordion-content-height)" },
         },
         "accordion-up": {
-          from: {
-            height: "var(--radix-accordion-content-height)",
-          },
-          to: {
-            height: "0",
-          },
+          from: { height: "var(--radix-accordion-content-height)" },
+          to: { height: "0" },
+        },
+        "fade-in": {
+          "0%": { opacity: "0", transform: "translateY(10px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+        "scale-in": {
+          "0%": { opacity: "0", transform: "scale(0.9)" },
+          "100%": { opacity: "1", transform: "scale(1)" },
+        },
+        "card-drop": {
+          "0%": { opacity: "0", transform: "scale(0.8) translateY(-20px)" },
+          "60%": { opacity: "1", transform: "scale(1.02) translateY(2px)" },
+          "100%": { opacity: "1", transform: "scale(1) translateY(0)" },
+        },
+        shimmer: {
+          "0%": { backgroundPosition: "-200% 0" },
+          "100%": { backgroundPosition: "200% 0" },
         },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
         "accordion-up": "accordion-up 0.2s ease-out",
+        "fade-in": "fade-in 0.3s ease-out",
+        "scale-in": "scale-in 0.2s ease-out",
+        "card-drop": "card-drop 0.35s ease-out",
+        shimmer: "shimmer 1.5s ease-in-out infinite",
       },
     },
   },
