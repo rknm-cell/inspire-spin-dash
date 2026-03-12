@@ -51,7 +51,6 @@ export default function CanvasCardComponent({ card, isSelected, zoom }: Props) {
 
   const handlePointerMove = useCallback((e: React.PointerEvent) => {
     if (!dragging) return;
-    const zoom = 1; // zoom is handled by canvas transform
     const dx = (e.clientX - dragStart.current.x) / zoom;
     const dy = (e.clientY - dragStart.current.y) / zoom;
     updateCard(activeBoardId, card.id, {
