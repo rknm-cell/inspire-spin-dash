@@ -102,6 +102,7 @@ export default function Canvas() {
             key={card.id}
             card={card}
             isSelected={card.id === selectedCardId}
+            zoom={viewport.zoom}
           />
         ))}
       </div>
