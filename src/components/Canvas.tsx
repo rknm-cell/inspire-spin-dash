@@ -13,8 +13,12 @@ export default function Canvas() {
   useEffect(() => {
     const down = (e: KeyboardEvent) => {
       if (e.code === 'Space' && !e.repeat) {
-        e.preventDefault();
-        setSpaceHeld(true);
+        const target = e.target as HTMLElement;
+        const isTyping = target.tagName === 'INPUT' || target.tagName === 'TEXTAREA' || target.isContentEditable;
+        if (!isTyping) {
+          e.preventDefault();
+          setSpaceHeld(true);
+        }
       }
       if (e.code === 'Escape') {
         cancelConnecting();
