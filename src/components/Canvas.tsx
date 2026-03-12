@@ -34,17 +34,30 @@ export default function Canvas() {
   }, [cancelConnecting, selectCard]);
 
   const handleWheel = useCallback((e: React.WheelEvent) => {
-    if (e.ctrlKey || e.metaKey) {
-      e.preventDefault();
-      const delta = -e.deltaY * 0.001;
-      const newZoom = Math.min(3, Math.max(0.2, viewport.zoom + delta));
-      setViewport({ zoom: newZoom });
-    } else {
-      setViewport({
-        x: viewport.x - e.deltaX,
-        y: viewport.y - e.deltaY,
-      });
-    }
+    e.preventDefault();
+
+    // Calculate zoom delta (regular wheel or trackpad pinch via ctrlKey)
+    const delta = -e.deltaY * 0.001;
+    const oldScale = viewport.zoom;
+    const newScale = Math.min(3, Math.max(0.2, oldScale * (1 + delta)));
+
+    // Get cursor position relative to the container
+    const rect = containerRef.current?.getBoundingClientRect();
+    if (!rect) return;
+
+    const cursorX = e.clientX - rect.left;
+    const cursorY = e.clientY - rect.top;
+
+    // Anchor zoom to cursor position
+    // Formula: keep the world-space point under cursor fixed
+    const newOffsetX = cursorX - (cursorX - viewport.x) * (newScale / oldScale);
+    const newOffsetY = cursorY - (cursorY - viewport.y) * (newScale / oldScale);
+
+    setViewport({
+      zoom: newScale,
+      x: newOffsetX,
+      y: newOffsetY,
+    });
   }, [viewport, setViewport]);
 
   const handlePointerDown = useCallback((e: React.PointerEvent) => {
