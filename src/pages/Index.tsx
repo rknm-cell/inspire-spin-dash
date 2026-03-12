@@ -1,14 +1,24 @@
-// Update this page (the content is just a fallback if you fail to update the page)
+import { MoodboardProvider } from '@/context/MoodboardContext';
+import TopBar from '@/components/TopBar';
+import SearchTray from '@/components/SearchTray';
+import CanvasArea from '@/components/Canvas';
 
-const Index = () => {
+function MoodboardApp() {
   return (
-    <div className="flex min-h-screen items-center justify-center bg-background">
-      <div className="text-center">
-        <h1 className="mb-4 text-4xl font-bold">Welcome to Your Blank App</h1>
-        <p className="text-xl text-muted-foreground">Start building your amazing project here!</p>
+    <div className="h-screen flex flex-col overflow-hidden bg-background">
+      <TopBar />
+      <div className="flex flex-1 min-h-0">
+        <SearchTray />
+        <CanvasArea />
       </div>
     </div>
   );
-};
+}
+
+const Index = () => (
+  <MoodboardProvider>
+    <MoodboardApp />
+  </MoodboardProvider>
+);
 
 export default Index;
